@@ -1,17 +1,16 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html>
+
+<html dir="rtl" lang="fa">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070a12">
-  <meta name="description" content="صفحه‌ی درس کارگاه کامپیوتر ۱؛ ارائه‌های آماده و سرفصل‌های درس از مهارت کار با کیبورد و نگارش علمی تا خطایابی کد و لینوکس.">
-  <title>کارگاه کامپیوتر ۱ | سرفصل‌ها و ارائه‌ها</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#070a12" name="theme-color"/>
+<meta content="صفحه‌ی درس کارگاه کامپیوتر ۱؛ ارائه‌های آماده و سرفصل‌های درس از مهارت کار با کیبورد و نگارش علمی تا خطایابی کد و لینوکس." name="description"/>
+<title>کارگاه کامپیوتر ۱ | سرفصل‌ها و ارائه‌ها</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Vazirmatn:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
     :root {
       color-scheme: dark;
       --bg: #070a12;
@@ -305,21 +304,6 @@
       border: 1px solid rgb(var(--c) / .3);
     }
 
-    .task {
-      margin: 2px 0 0;
-      padding: 7px 10px;
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      border-radius: 10px;
-      font-size: 13.5px;
-      line-height: 1.7;
-      color: #fff;
-      background: rgb(var(--c) / .1);
-      border: 1px dashed rgb(var(--c) / .5);
-    }
-    .task-dot { flex: 0 0 auto; margin-top: .55em; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 8px rgb(var(--c)); }
-
     .open {
       margin-top: auto;
       align-self: flex-start;
@@ -398,253 +382,235 @@
       *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .term-line { opacity: 1; }
     }
-  </style>
+  
+    .topic-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 8px; }
+    .topic-actions a { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgb(var(--c) / .52); background: rgb(var(--c) / .09); color: rgb(var(--c)); font-size: 13px; font-weight: 700; transition: .22s var(--ease); }
+    .topic-actions a:hover { background: rgb(var(--c)); color: #05070d; box-shadow: 0 0 18px rgb(var(--c) / .32); transform: translateY(-2px); }
+    .topic-actions a:focus-visible { outline: 3px solid rgb(var(--c)); outline-offset: 3px; }
+    a.topic:focus-visible { outline: 3px solid rgb(var(--c)); outline-offset: 4px; }
+</style>
 </head>
-
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6"/></symbol>
-    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2.2 2.2 4.3-4.4"/></symbol>
-  </svg>
-  <main class="page">
-
-    <header class="hero">
-      <div>
-        <h1>کارگاه کامپیوتر ۱</h1>
-        <p class="subtitle">
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<symbol id="i-arrow" viewbox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6"></path></symbol>
+<symbol id="i-calendar" viewbox="0 0 24 24"><rect height="15.5" rx="3" width="17" x="3.5" y="5"></rect><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2.2 2.2 4.3-4.4"></path></symbol>
+</svg>
+<main class="page">
+<header class="hero">
+<div>
+<h1>کارگاه کامپیوتر ۱</h1>
+<p class="subtitle">
           مجموعه‌ای از مطالب و تمرین‌های کاربردی برای بهتر کار کردن با رایانه؛
           از مهارت کار با کیبورد و نگارش علمی تا خطایابی کد و کار با لینوکس.
         </p>
-        <ul class="stats" aria-label="خلاصه درس">
-          <li class="stat" style="--c: var(--cyan)"><b>۵</b><span>بخش</span></li>
-          <li class="stat" style="--c: var(--mag)"><b>۱۱</b><span>موضوع</span></li>
-          <li class="stat" style="--c: var(--lime)"><b>۱۲</b><span>جلسه</span></li>
-        </ul>
-        <nav class="pills" aria-label="پرش به بخش‌ها"><a class="pill" href="#p1" style="--c:34 229 255"><span class="pill-dot"></span>بخش اول</a><a class="pill" href="#p2" style="--c:255 61 240"><span class="pill-dot"></span>بخش دوم</a><a class="pill" href="#p3" style="--c:182 255 59"><span class="pill-dot"></span>بخش سوم</a><a class="pill" href="#p4" style="--c:255 176 32"><span class="pill-dot"></span>بخش چهارم</a><a class="pill" href="#p5" style="--c:155 107 255"><span class="pill-dot"></span>بخش پنجم</a></nav>
-      </div>
+<ul aria-label="خلاصه درس" class="stats">
+<li class="stat" style="--c: var(--cyan)"><b>۵</b><span>بخش</span></li>
+<li class="stat" style="--c: var(--mag)"><b>۱۱</b><span>موضوع</span></li>
+<li class="stat" style="--c: var(--lime)"><b>۱۲</b><span>جلسه</span></li>
+</ul>
+<nav aria-label="پرش به بخش‌ها" class="pills"><a class="pill" href="#p1" style="--c:34 229 255"><span class="pill-dot"></span>بخش اول</a><a class="pill" href="#p2" style="--c:255 61 240"><span class="pill-dot"></span>بخش دوم</a><a class="pill" href="#p3" style="--c:182 255 59"><span class="pill-dot"></span>بخش سوم</a><a class="pill" href="#p4" style="--c:255 176 32"><span class="pill-dot"></span>بخش چهارم</a><a class="pill" href="#p5" style="--c:155 107 255"><span class="pill-dot"></span>بخش پنجم</a></nav>
+</div>
+<div aria-hidden="true" class="term">
+<div class="term-bar"><i></i><i></i><i></i></div>
+<pre class="term-body"><span class="term-line"><span class="p">$</span> <span class="cmd">gcc</span> <span class="flag">-Wall -g</span> main.c <span class="flag">-o</span> main</span><span class="term-line"><span class="p">$</span> <span class="cmd">gdb</span> ./main</span><span class="term-line"><span class="p">$</span> <span class="cmd">valgrind</span> ./main</span><span class="term-line"><span class="p">$</span> <span class="cmd">grep</span> <span class="flag">-n</span> "main" main.c</span><span class="term-line"><span class="p">$</span> <span class="caret"></span></span></pre>
+</div>
+</header>
+<section aria-labelledby="ready-title" class="block">
+<div class="block-head">
+<h2 id="ready-title">ارائه‌های آماده</h2>
+<span aria-hidden="true" class="rule"></span>
+</div>
+<div class="ready-grid">
+<a aria-label="باز کردن ارائه مهارت کار با کیبورد" class="ready" href="./type/index.html" style="--c:34 229 255">
+<span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="12" rx="2.4" width="19" x="2.5" y="6"></rect><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"></path></svg></span>
+<span class="ready-body">
+<span class="ready-title">مهارت کار با کیبورد</span>
+<span class="ready-desc">افزایش دقت و سرعت تایپ با یادگیری جایگاه انگشت‌ها، تمرین هدفمند و ساختن حافظهٔ حرکتی.</span>
+</span>
+<span aria-hidden="true" class="go"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+</a>
+<a aria-label="باز کردن ارائه ارگونومی کار با رایانه" class="ready" href="./ergonomics/index.html" style="--c:182 255 59">
+<span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="4.8" r="2"></circle><path d="M12 7.5V13h5M9 13.5h8.5M14.5 13l.5 4.5M10 20h9M12.5 17.5V20"></path></svg></span>
+<span class="ready-body">
+<span class="ready-title">ارگونومی کار با رایانه</span>
+<span class="ready-desc">شناخت اصول وضعیت صحیح بدن، تنظیم میز و صندلی، جای‌گذاری تجهیزات و کاهش فشار هنگام کار.</span>
+</span>
+<span aria-hidden="true" class="go"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+</a>
+</div>
+</section>
+<section aria-labelledby="syllabus-title" class="block">
+<div class="block-head">
+<h2 id="syllabus-title">سرفصل‌های درس</h2>
+<span aria-hidden="true" class="rule"></span>
+</div>
+<section aria-labelledby="p1-t" class="part" id="p1" style="--c:34 229 255">
+<header class="part-head">
+<span class="part-badge">بخش اول</span>
+<h2 id="p1-t">تایپ، ابزارهای مستندسازی و نگارش علمی</h2>
+<span aria-hidden="true" class="part-rule"></span>
+</header>
+<div class="grid n3">
+<a aria-label="باز کردن ارائه مهارت کار با کیبورد" class="topic" href="./type/index.html" style="--c:34 229 255">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="12" rx="2.4" width="19" x="2.5" y="6"></rect><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"></path></svg></span>
+<span class="num">۱</span>
+</div>
+<h3>مهارت کار با کیبورد</h3>
+<div class="meta"><span class="sess">۰٫۵ جلسه حضوری</span><span class="sess sess-soft">بقیه مطالب مجازی</span></div>
+<ul><li>اصول نشستن و قرارگیری دست‌ها بر روی کیبورد</li><li>معرفی سایت‌ها و ابزارهای تمرینی</li><li>سنجش و ارتقای سرعت و دقت تایپ</li></ul>
+<div class="chips" dir="ltr"><span class="chip">TypingClub</span><span class="chip">keybr</span><span class="chip">typing.com</span><span class="chip">monkeytype</span></div>
 
-      <div class="term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i></div>
-        <pre class="term-body"><span class="term-line"><span class="p">$</span> <span class="cmd">gcc</span> <span class="flag">-Wall -g</span> main.c <span class="flag">-o</span> main</span><span class="term-line"><span class="p">$</span> <span class="cmd">gdb</span> ./main</span><span class="term-line"><span class="p">$</span> <span class="cmd">valgrind</span> ./main</span><span class="term-line"><span class="p">$</span> <span class="cmd">grep</span> <span class="flag">-n</span> "main" main.c</span><span class="term-line"><span class="p">$</span> <span class="caret"></span></span></pre>
-      </div>
-    </header>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ارائه آماده؛ ورود<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</a>
+<article class="topic" style="--c:34 229 255">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="13" rx="2.4" width="19" x="2.5" y="5.5"></rect><path d="M6 15V9l3 3.5L12 9v6M16.5 9v6m0 0-2-2m2 2 2-2"></path></svg></span>
+<span class="num">۲</span>
+</div>
+<h3>مستندسازی با Markdown و ساخت اسلاید با Marp</h3>
+<div class="meta"><span class="sess">۱٫۵ جلسه حضوری</span></div>
+<ul><li>آشنایی با سینتکس Markdown</li><li>نگارش فایل‌های README حرفه‌ای برای پروژه‌ها</li><li>ساخت اسلایدهای ارائه سریع، مدرن و مبتنی بر کد با Marp در VS Code</li></ul>
+<div class="chips" dir="ltr"><span class="chip">Markdown</span><span class="chip">README</span><span class="chip">Marp</span></div>
 
-    <section class="block" aria-labelledby="ready-title">
-      <div class="block-head">
-        <h2 id="ready-title">ارائه‌های آماده</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      <div class="ready-grid">
-        <a class="ready" href="./type/" style="--c:34 229 255" aria-label="باز کردن ارائه مهارت کار با کیبورد">
-          <span class="ico ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"/></svg></span>
-          <span class="ready-body">
-            <span class="ready-title">مهارت کار با کیبورد</span>
-            <span class="ready-desc">افزایش دقت و سرعت تایپ با یادگیری جایگاه انگشت‌ها، تمرین هدفمند و ساختن حافظهٔ حرکتی.</span>
-          </span>
-          <span class="go" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-        <a class="ready" href="./ergonomics/" style="--c:182 255 59" aria-label="باز کردن ارائه ارگونومی کار با رایانه">
-          <span class="ico ico-lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.8" r="2"/><path d="M12 7.5V13h5M9 13.5h8.5M14.5 13l.5 4.5M10 20h9M12.5 17.5V20"/></svg></span>
-          <span class="ready-body">
-            <span class="ready-title">ارگونومی کار با رایانه</span>
-            <span class="ready-desc">شناخت اصول وضعیت صحیح بدن، تنظیم میز و صندلی، جای‌گذاری تجهیزات و کاهش فشار هنگام کار.</span>
-          </span>
-          <span class="go" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-      </div>
-    </section>
+<div aria-label="ورود به منابع مرتبط" class="topic-actions"><a href="./markdown/index.html">Markdown</a><a href="./readme/index.html">README</a><a href="./marp/index.html">Marp</a></div></article>
+<a aria-label="ورود به منابع LaTeX" class="topic" href="./latex/index.html" style="--c:34 229 255">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M18.5 5H6.2l6 7-6 7h12.3"></path><path d="M18.5 5v2.5M18.5 19v-2.5"></path></svg></span>
+<span class="num">۳</span>
+</div>
+<h3>حروف‌چینی و نگارش علمی با LaTeX</h3>
+<div class="meta"><span class="sess">۲ جلسه حضوری</span><span class="sess sess-soft">بقیه مطالب به صورت فایل ویدیویی</span></div>
+<ul><li>آشنایی مقدماتی با LaTeX و ساختار اسناد علمی</li><li>دستورهای اولیه، حروف‌چینی متن و فرمول‌نویسی ریاضی</li><li>درج تصویر، ایجاد جدول و مدیریت مراجع</li></ul>
+<div class="chips" dir="ltr"><span class="chip">LaTeX</span></div>
 
-    <section class="block" aria-labelledby="syllabus-title">
-      <div class="block-head">
-        <h2 id="syllabus-title">سرفصل‌های درس</h2>
-        <span class="rule" aria-hidden="true"></span>
-      </div>
-      
-    <section class="part" id="p1" style="--c:34 229 255" aria-labelledby="p1-t">
-      <header class="part-head">
-        <span class="part-badge">بخش اول</span>
-        <h2 id="p1-t">تایپ، ابزارهای مستندسازی و نگارش علمی</h2>
-        <span class="part-rule" aria-hidden="true"></span>
-      </header>
-      <div class="grid n3">
-        <a class="topic" href="./type/" aria-label="باز کردن ارائه مهارت کار با کیبورد" style="--c:34 229 255">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.4"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"/></svg></span>
-            <span class="num">۱</span>
-          </div>
-          <h3>مهارت کار با کیبورد</h3>
-          <div class="meta"><span class="sess">۰٫۵ جلسه حضوری</span><span class="sess sess-soft">بقیه مطالب مجازی</span></div>
-          <ul><li>اصول نشستن و قرارگیری دست‌ها بر روی کیبورد</li><li>معرفی سایت‌ها و ابزارهای تمرینی</li><li>سنجش و ارتقای سرعت و دقت تایپ</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">TypingClub</span><span class="chip">keybr</span><span class="chip">typing.com</span><span class="chip">monkeytype</span></div>
-          <p class="task"><span class="task-dot" aria-hidden="true"></span>تکلیف: تمرین تایپ</p>
-          <span class="open"><span class="live-dot" aria-hidden="true"></span>ارائه آماده؛ ورود<span class="arrow" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></span></span>
-        </a>
-        <article class="topic" style="--c:34 229 255">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2.4"/><path d="M6 15V9l3 3.5L12 9v6M16.5 9v6m0 0-2-2m2 2 2-2"/></svg></span>
-            <span class="num">۲</span>
-          </div>
-          <h3>مستندسازی با Markdown و ساخت اسلاید با Marp</h3>
-          <div class="meta"><span class="sess">۱٫۵ جلسه حضوری</span></div>
-          <ul><li>آشنایی با سینتکس Markdown</li><li>نگارش فایل‌های README حرفه‌ای برای پروژه‌ها</li><li>ساخت اسلایدهای ارائه سریع، مدرن و مبتنی بر کد با Marp در VS Code</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">Markdown</span><span class="chip">README</span><span class="chip">Marp</span></div>
-          <p class="task"><span class="task-dot" aria-hidden="true"></span>۲ تکلیف: نوشتن یک فایل README و یک ارائه Marp</p>
-          
-        </article>
-        <article class="topic" style="--c:34 229 255">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18.5 5H6.2l6 7-6 7h12.3"/><path d="M18.5 5v2.5M18.5 19v-2.5"/></svg></span>
-            <span class="num">۳</span>
-          </div>
-          <h3>حروف‌چینی و نگارش علمی با LaTeX</h3>
-          <div class="meta"><span class="sess">۲ جلسه حضوری</span><span class="sess sess-soft">بقیه مطالب به صورت فایل ویدیویی</span></div>
-          <ul><li>آشنایی مقدماتی با LaTeX و ساختار اسناد علمی</li><li>دستورهای اولیه، حروف‌چینی متن و فرمول‌نویسی ریاضی</li><li>درج تصویر، ایجاد جدول و مدیریت مراجع</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">LaTeX</span></div>
-          <p class="task"><span class="task-dot" aria-hidden="true"></span>تکلیف دارد؛ جلسات می‌تواند در طول ترم پخش شود</p>
-          
-        </article>
-      </div>
-    </section>
-    <section class="part" id="p2" style="--c:255 61 240" aria-labelledby="p2-t">
-      <header class="part-head">
-        <span class="part-badge">بخش دوم</span>
-        <h2 id="p2-t">ابزارهای وب و هوش مصنوعی</h2>
-        <span class="part-rule" aria-hidden="true"></span>
-      </header>
-      <div class="grid n2">
-        <article class="topic" style="--c:255 61 240">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.5a4.2 4.2 0 0 1-.6-8.4 5.6 5.6 0 0 1 10.8 1.2A3.6 3.6 0 0 1 17 18.5H7Z"/><path d="M12 12v4m0-4-1.6 1.6M12 12l1.6 1.6"/></svg></span>
-            <span class="num">۴</span>
-          </div>
-          <h3>سرویس‌های ابری و تبادل دانش</h3>
-          <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
-          <ul><li>آشنایی با سرویس‌های کاربردی و ابری</li><li>سرویس‌های پرسش و پاسخ و تبادل دانش</li><li>اصول طرح سوال صحیح و جستجوی مؤثر در فروم‌های فنی</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">Google Drive</span><span class="chip">Dropbox</span><span class="chip">Google Colab</span><span class="chip">Stack Overflow</span><span class="chip">Stack Exchange</span></div>
-          
-          
-        </article>
-        <article class="topic" style="--c:255 61 240">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"/></svg></span>
-            <span class="num">۵</span>
-          </div>
-          <h3>هوش مصنوعی و مهندسی پرامپت (Prompt Engineering)</h3>
-          <div class="meta"><span class="sess">۱ جلسه</span></div>
-          <ul><li>آشنایی با ابزارهایی مانند ChatGPT</li><li>اصول Prompt Engineering جهت Debugging، فهم کد و یادگیری تسریع‌شده</li><li>اخلاق استفاده از هوش مصنوعی در علوم کامپیوتر و کدنویسی (بسیار مهم)</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">ChatGPT</span><span class="chip">Prompt Engineering</span></div>
-          <p class="task"><span class="task-dot" aria-hidden="true"></span>تکلیف: دیباگ کردن مرحله به مرحله یک کد با AI</p>
-          
-        </article>
-      </div>
-    </section>
-    <section class="part" id="p3" style="--c:182 255 59" aria-labelledby="p3-t">
-      <header class="part-head">
-        <span class="part-badge">بخش سوم</span>
-        <h2 id="p3-t">محیط‌های توسعه و ابزارهای Build</h2>
-        <span class="part-rule" aria-hidden="true"></span>
-      </header>
-      <div class="grid n2">
-        <article class="topic" style="--c:182 255 59">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4.5h5l.7 2.2 2-.9 2.5 2.5-.9 2 2.2.7v3.6l-2.2.7.9 2-2.5 2.5-2-.9-.7 2.2h-5l-.7-2.2-2 .9-2.5-2.5.9-2-2.2-.7V10l2.2-.7-.9-2 2.5-2.5 2 .9.7-2.2Z"/><circle cx="12" cy="12" r="2.8"/></svg></span>
-            <span class="num">۶</span>
-          </div>
-          <h3>تنظیم محیط توسعه</h3>
-          <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
-          <ul><li>پیکربندی حرفه‌ای VS Code و نصب افزونه‌های ضروری</li><li>آشنایی با محیط‌های متنی در ترمینال (صرفاً در حد معرفی)</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">VS Code</span><span class="chip">C/C++</span><span class="chip">Marp</span><span class="chip">Git</span><span class="chip">Vim</span><span class="chip">Nano</span></div>
-          
-          
-        </article>
-        <article class="topic" style="--c:182 255 59">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5 9 11l-5 4.5"/><path d="M11 18h9"/><path d="M13 4l2 2M17 4l-6 6"/></svg></span>
-            <span class="num">۷</span>
-          </div>
-          <h3>کامپایل دستی و ساخت پروژه</h3>
-          <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
-          <ul><li>کامپایل برنامه‌ها با gcc و سوئیچ‌های مهم</li><li>آشنایی اولیه با Makefile برای مدیریت پروژه‌های چند فایلی</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">gcc</span><span class="chip">-o</span><span class="chip">-g</span><span class="chip">-Wall</span><span class="chip">Makefile</span></div>
-          
-          
-        </article>
-      </div>
-    </section>
-    <section class="part" id="p4" style="--c:255 176 32" aria-labelledby="p4-t">
-      <header class="part-head">
-        <span class="part-badge">بخش چهارم</span>
-        <h2 id="p4-t">خطایابی عمیق و تست کد</h2>
-        <span class="part-rule" aria-hidden="true"></span>
-      </header>
-      <div class="grid n2">
-        <article class="topic" style="--c:255 176 32">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.5a3 3 0 0 1 6 0V8H9v-.5Z"/><rect x="7.5" y="8" width="9" height="10" rx="4.5"/><path d="M12 8v10M3.5 10.5l4 1.5M20.5 10.5l-4 1.5M3.5 17l4-1.5M20.5 17l-4-1.5M9 4.5 7.5 3M15 4.5 16.5 3"/></svg></span>
-            <span class="num">۸</span>
-          </div>
-          <h3>خطایابی با GDB</h3>
-          <div class="meta"><span class="sess">۱ جلسه</span></div>
-          <ul><li>نحوه کار با اشکال‌زدای GDB</li><li>گذاشتن Breakpoint، پیمایش خط‌به‌خط و ردیابی ارزش متغیرها</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">GDB</span><span class="chip">Breakpoint</span></div>
-          
-          
-        </article>
-        <article class="topic" style="--c:255 176 32">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.4"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2.5v2.5M12 2.5v2.5M15 2.5v2.5M9 19v2.5M12 19v2.5M15 19v2.5M2.5 9H5M2.5 12H5M2.5 15H5M19 9h2.5M19 12h2.5M19 15h2.5"/></svg></span>
-            <span class="num">۹</span>
-          </div>
-          <h3>تحلیل حافظه با Valgrind</h3>
-          <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
-          <ul><li>شناسایی Memory Leak و دسترسی‌های غیرمجاز در حافظه</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">Valgrind</span><span class="chip">Memory Leak</span></div>
-          <p class="task"><span class="task-dot" aria-hidden="true"></span>هماهنگ و هم‌زمان با تدریس اشاره‌گرها و حافظه پویا در درس مبانی</p>
-          
-        </article>
-      </div>
-    </section>
-    <section class="part" id="p5" style="--c:155 107 255" aria-labelledby="p5-t">
-      <header class="part-head">
-        <span class="part-badge">بخش پنجم</span>
-        <h2 id="p5-t">سیستم‌عامل لینوکس و محیط Shell</h2>
-        <span class="part-rule" aria-hidden="true"></span>
-      </header>
-      <div class="grid n2">
-        <article class="topic" style="--c:155 107 255">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1.2"/><rect x="3" y="16" width="6" height="4" rx="1.2"/><rect x="15" y="16" width="6" height="4" rx="1.2"/><path d="M12 7v4.5M6 16v-4.5h12V16"/></svg></span>
-            <span class="num">۱۰</span>
-          </div>
-          <h3>مفاهیم پایه لینوکس</h3>
-          <div class="meta"><span class="sess">۱ جلسه</span></div>
-          <ul><li>آشنایی با سیستم‌عامل لینوکس، درخت فایل‌سیستم و مفهوم Shell</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">Linux</span><span class="chip">Shell</span></div>
-          
-          
-        </article>
-        <article class="topic" style="--c:155 107 255">
-          <div class="topic-top">
-            <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.4"/><path d="m7 10 3 2.5L7 15M12.5 15.5H17"/></svg></span>
-            <span class="num">۱۱</span>
-          </div>
-          <h3>دستورات مهم و کاربردی لینوکس</h3>
-          <div class="meta"><span class="sess">۱ جلسه</span></div>
-          <ul><li>پیمایش و مدیریت فایل‌ها</li><li>سطوح دسترسی و مدیریت کاربران</li><li>پروسه‌ها و راهنمای سیستم</li><li>پردازش و جستجوی متن</li><li>فشرده‌سازی و استخراج فایل‌ها</li></ul>
-          <div class="chips" dir="ltr"><span class="chip">cd</span><span class="chip">ls</span><span class="chip">cp</span><span class="chip">mkdir</span><span class="chip">chmod</span><span class="chip">su</span><span class="chip">passwd</span><span class="chip">kill</span><span class="chip">Help</span><span class="chip">grep</span><span class="chip">tar</span><span class="chip">zip</span></div>
-          
-          
-        </article>
-      </div>
-    </section>
-    </section>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع LaTeX<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+</div>
+</section>
+<section aria-labelledby="p2-t" class="part" id="p2" style="--c:255 61 240">
+<header class="part-head">
+<span class="part-badge">بخش دوم</span>
+<h2 id="p2-t">ابزارهای وب و هوش مصنوعی</h2>
+<span aria-hidden="true" class="part-rule"></span>
+</header>
+<div class="grid n2">
+<a aria-label="ورود به منابع و راهنماها" class="topic" href="./cloud-services/index.html" style="--c:255 61 240">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.6-8.4 5.6 5.6 0 0 1 10.8 1.2A3.6 3.6 0 0 1 17 18.5H7Z"></path><path d="M12 12v4m0-4-1.6 1.6M12 12l1.6 1.6"></path></svg></span>
+<span class="num">۴</span>
+</div>
+<h3>سرویس‌های ابری و تبادل دانش</h3>
+<div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
+<ul><li>آشنایی با سرویس‌های کاربردی و ابری</li><li>سرویس‌های پرسش و پاسخ و تبادل دانش</li><li>اصول طرح سوال صحیح و جستجوی مؤثر در فروم‌های فنی</li></ul>
+<div class="chips" dir="ltr"><span class="chip">Google Drive</span><span class="chip">Dropbox</span><span class="chip">Google Colab</span><span class="chip">Stack Overflow</span><span class="chip">Stack Exchange</span></div>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع و راهنماها<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<a aria-label="ورود به منابع این مبحث" class="topic" href="./prompt-engineering/index.html" style="--c:255 61 240">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"></path></svg></span>
+<span class="num">۵</span>
+</div>
+<h3>هوش مصنوعی و مهندسی پرامپت (Prompt Engineering)</h3>
+<div class="meta"><span class="sess">۱ جلسه</span></div>
+<ul><li>آشنایی با ابزارهایی مانند ChatGPT</li><li>اصول Prompt Engineering جهت Debugging، فهم کد و یادگیری تسریع‌شده</li><li>اخلاق استفاده از هوش مصنوعی در علوم کامپیوتر و کدنویسی (بسیار مهم)</li></ul>
+<div class="chips" dir="ltr"><span class="chip">ChatGPT</span><span class="chip">Prompt Engineering</span></div>
 
-    <aside class="summary" aria-label="جمع‌بندی جلسات">
-      <strong><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"/></svg>۱۰ جلسه درسی + ۱ جلسه امتحان + ۱ جلسه بافر = ۱۲ جلسه</strong>
-      <span>۱ امتحان خارج از جلسات اصلی کلاس</span>
-    </aside>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع این مبحث<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+</div>
+</section>
+<section aria-labelledby="p3-t" class="part" id="p3" style="--c:182 255 59">
+<header class="part-head">
+<span class="part-badge">بخش سوم</span>
+<h2 id="p3-t">محیط‌های توسعه و ابزارهای Build</h2>
+<span aria-hidden="true" class="part-rule"></span>
+</header>
+<div class="grid n2">
+<a aria-label="ورود به راهنمای تنظیم محیط" class="topic" href="./dev-env/index.html" style="--c:182 255 59">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9.5 4.5h5l.7 2.2 2-.9 2.5 2.5-.9 2 2.2.7v3.6l-2.2.7.9 2-2.5 2.5-2-.9-.7 2.2h-5l-.7-2.2-2 .9-2.5-2.5.9-2-2.2-.7V10l2.2-.7-.9-2 2.5-2.5 2 .9.7-2.2Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></span>
+<span class="num">۶</span>
+</div>
+<h3>تنظیم محیط توسعه</h3>
+<div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
+<ul><li>پیکربندی حرفه‌ای VS Code و نصب افزونه‌های ضروری</li><li>آشنایی با محیط‌های متنی در ترمینال (صرفاً در حد معرفی)</li></ul>
+<div class="chips" dir="ltr"><span class="chip">VS Code</span><span class="chip">C/C++</span><span class="chip">Marp</span><span class="chip">Git</span><span class="chip">Vim</span><span class="chip">Nano</span></div>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به راهنمای تنظیم محیط<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<a aria-label="ورود به منابع GCC و Makefile" class="topic" href="./build-tools/index.html" style="--c:182 255 59">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 6.5 9 11l-5 4.5"></path><path d="M11 18h9"></path><path d="M13 4l2 2M17 4l-6 6"></path></svg></span>
+<span class="num">۷</span>
+</div>
+<h3>کامپایل دستی و ساخت پروژه</h3>
+<div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
+<ul><li>کامپایل برنامه‌ها با gcc و سوئیچ‌های مهم</li><li>آشنایی اولیه با Makefile برای مدیریت پروژه‌های چند فایلی</li></ul>
+<div class="chips" dir="ltr"><span class="chip">gcc</span><span class="chip">-o</span><span class="chip">-g</span><span class="chip">-Wall</span><span class="chip">Makefile</span></div>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع GCC و Makefile<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+</div>
+</section>
+<section aria-labelledby="p4-t" class="part" id="p4" style="--c:255 176 32">
+<header class="part-head">
+<span class="part-badge">بخش چهارم</span>
+<h2 id="p4-t">خطایابی عمیق و تست کد</h2>
+<span aria-hidden="true" class="part-rule"></span>
+</header>
+<div class="grid n2">
+<a aria-label="ورود به منابع GDB" class="topic" href="./debugging/gdb.html" style="--c:255 176 32">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 7.5a3 3 0 0 1 6 0V8H9v-.5Z"></path><rect height="10" rx="4.5" width="9" x="7.5" y="8"></rect><path d="M12 8v10M3.5 10.5l4 1.5M20.5 10.5l-4 1.5M3.5 17l4-1.5M20.5 17l-4-1.5M9 4.5 7.5 3M15 4.5 16.5 3"></path></svg></span>
+<span class="num">۸</span>
+</div>
+<h3>خطایابی با GDB</h3>
+<div class="meta"><span class="sess">۱ جلسه</span></div>
+<ul><li>نحوه کار با اشکال‌زدای GDB</li><li>گذاشتن Breakpoint، پیمایش خط‌به‌خط و ردیابی ارزش متغیرها</li></ul>
+<div class="chips" dir="ltr"><span class="chip">GDB</span><span class="chip">Breakpoint</span></div>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع GDB<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<a aria-label="ورود به منابع Valgrind" class="topic" href="./debugging/valgrind.html" style="--c:255 176 32">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="14" rx="2.4" width="14" x="5" y="5"></rect><rect height="6" rx="1" width="6" x="9" y="9"></rect><path d="M9 2.5v2.5M12 2.5v2.5M15 2.5v2.5M9 19v2.5M12 19v2.5M15 19v2.5M2.5 9H5M2.5 12H5M2.5 15H5M19 9h2.5M19 12h2.5M19 15h2.5"></path></svg></span>
+<span class="num">۹</span>
+</div>
+<h3>تحلیل حافظه با Valgrind</h3>
+<div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
+<ul><li>شناسایی Memory Leak و دسترسی‌های غیرمجاز در حافظه</li></ul>
+<div class="chips" dir="ltr"><span class="chip">Valgrind</span><span class="chip">Memory Leak</span></div>
 
-    <footer class="footer">مطالب آموزشی کارگاه کامپیوتر ۱</footer>
-  </main>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع Valgrind<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+</div>
+</section>
+<section aria-labelledby="p5-t" class="part" id="p5" style="--c:155 107 255">
+<header class="part-head">
+<span class="part-badge">بخش پنجم</span>
+<h2 id="p5-t">سیستم‌عامل لینوکس و محیط Shell</h2>
+<span aria-hidden="true" class="part-rule"></span>
+</header>
+<div class="grid n2">
+<a aria-label="ورود به مفاهیم پایه لینوکس" class="topic" href="./linux/basics.html" style="--c:155 107 255">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="4" rx="1.2" width="6" x="9" y="3"></rect><rect height="4" rx="1.2" width="6" x="3" y="16"></rect><rect height="4" rx="1.2" width="6" x="15" y="16"></rect><path d="M12 7v4.5M6 16v-4.5h12V16"></path></svg></span>
+<span class="num">۱۰</span>
+</div>
+<h3>مفاهیم پایه لینوکس</h3>
+<div class="meta"><span class="sess">۱ جلسه</span></div>
+<ul><li>آشنایی با سیستم‌عامل لینوکس، درخت فایل‌سیستم و مفهوم Shell</li></ul>
+<div class="chips" dir="ltr"><span class="chip">Linux</span><span class="chip">Shell</span></div>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به مفاهیم پایه لینوکس<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<a aria-label="ورود به دستورات لینوکس" class="topic" href="./linux/commands.html" style="--c:155 107 255">
+<div class="topic-top">
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="15" rx="2.4" width="19" x="2.5" y="4.5"></rect><path d="m7 10 3 2.5L7 15M12.5 15.5H17"></path></svg></span>
+<span class="num">۱۱</span>
+</div>
+<h3>دستورات مهم و کاربردی لینوکس</h3>
+<div class="meta"><span class="sess">۱ جلسه</span></div>
+<ul><li>پیمایش و مدیریت فایل‌ها</li><li>سطوح دسترسی و مدیریت کاربران</li><li>پروسه‌ها و راهنمای سیستم</li><li>پردازش و جستجوی متن</li><li>فشرده‌سازی و استخراج فایل‌ها</li></ul>
+<div class="chips" dir="ltr"><span class="chip">cd</span><span class="chip">ls</span><span class="chip">cp</span><span class="chip">mkdir</span><span class="chip">chmod</span><span class="chip">su</span><span class="chip">passwd</span><span class="chip">kill</span><span class="chip">Help</span><span class="chip">grep</span><span class="chip">tar</span><span class="chip">zip</span></div>
+<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به دستورات لینوکس<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+</div>
+</section>
+</section>
+<aside aria-label="جمع‌بندی جلسات" class="summary">
+<strong><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-calendar"></use></svg>۱۰ جلسه درسی + ۱ جلسه امتحان + ۱ جلسه بافر = ۱۲ جلسه</strong>
+<span>۱ امتحان خارج از جلسات اصلی کلاس</span>
+</aside>
+<footer class="footer">مطالب آموزشی کارگاه کامپیوتر ۱</footer>
+</main>
 </body>
 </html>
