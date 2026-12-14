@@ -113,7 +113,8 @@
     .stat b { font-size: 24px; font-weight: 800; color: rgb(var(--c)); text-shadow: 0 0 12px rgb(var(--c) / .7); line-height: 1.2; }
     .stat span { color: var(--ink-soft); font-size: 15px; }
 
-    .pills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+    .pills-label { color: var(--muted); font-size: 14px; font-weight: 500; margin-inline-end: 2px; }
     .pill {
       display: inline-flex;
       align-items: center;
@@ -166,13 +167,15 @@
     [dir="rtl"] .block-head .rule { background: linear-gradient(270deg, rgb(var(--cyan) / .6), transparent); }
 
     /* ---------- Ready presentations ---------- */
-    .ready-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ready-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+    .ready-grid > .ready { grid-column: span 2; }
+    .ready-grid > .ready:nth-child(n+4) { grid-column: span 3; }
     .ready {
       position: relative;
       display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 18px;
+      flex-direction: column;
+      gap: 6px;
+      padding: 18px 18px 18px;
       border-radius: 16px;
       border: 1px solid rgb(var(--c) / .5);
       background: linear-gradient(135deg, rgb(var(--c) / .13), rgb(var(--c) / .03) 60%), var(--panel);
@@ -180,20 +183,11 @@
       transition: transform .3s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
     }
     .ready:hover { transform: translateY(-3px); border-color: rgb(var(--c)); box-shadow: 0 0 38px rgb(var(--c) / .34); }
-    .ready-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
-    .ready-title { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.5; }
-    .ready-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.8; }
-    .go {
-      flex: 0 0 auto;
-      width: 40px; height: 40px;
-      display: grid; place-items: center;
-      border-radius: 50%;
-      border: 1px solid rgb(var(--c) / .7);
-      color: rgb(var(--c));
-      box-shadow: 0 0 14px rgb(var(--c) / .35);
-      transition: transform .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
-    }
-    .ready:hover .go { transform: translateX(-4px); background: rgb(var(--c)); color: #05070d; }
+        .ready-title { font-size: 19px; font-weight: 800; color: #fff; line-height: 1.5; }
+    .ready-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 12px; }
+    .ready-top { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+    .ready-meta { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+    .ready-count { font-size: 13px; color: var(--muted); line-height: 1.5; }
 
     .ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
     .ico {
@@ -255,7 +249,8 @@
     .topic:hover { transform: translateY(-3px); border-color: rgb(var(--c) / .85); box-shadow: 0 0 32px rgb(var(--c) / .26), 0 14px 30px rgb(0 0 0 / .3); }
     a.topic { border-color: rgb(var(--c) / .6); box-shadow: 0 0 26px rgb(var(--c) / .16); }
 
-    .topic-top { display: flex; align-items: center; justify-content: space-between; }
+    .topic-top { display: flex; align-items: center; gap: 10px; }
+    .topic-top .num { margin-inline-start: auto; }
     .num {
       display: grid; place-items: center;
       min-width: 34px; height: 34px; padding: 0 8px;
@@ -268,18 +263,18 @@
     }
     .topic h3 { margin: 2px 0 0; font-size: 16.5px; font-weight: 700; line-height: 1.7; color: #fff; text-wrap: balance; }
 
-    .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 2px 14px; }
     .sess {
-      padding: 0 10px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       font-size: 13px;
       line-height: 1.9;
       font-weight: 600;
       color: rgb(var(--c));
-      border: 1px solid rgb(var(--c) / .5);
-      background: rgb(var(--c) / .1);
     }
-    .sess-soft { color: var(--ink-soft); border-color: var(--line); background: rgb(255 255 255 / .04); font-weight: 500; }
+    .sess::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .85; }
+    .sess-soft { color: var(--muted); font-weight: 500; }
 
     .topic ul { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
     .topic li { position: relative; padding-inline-start: 16px; font-size: 14px; line-height: 1.75; color: var(--ink-soft); }
@@ -304,30 +299,6 @@
       border: 1px solid rgb(var(--c) / .3);
     }
 
-    .open {
-      margin-top: auto;
-      align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding-block: 5px;
-      padding-inline: 14px 5px;
-      border-radius: 999px;
-      border: 1px solid rgb(var(--c) / .55);
-      background: rgb(var(--c) / .1);
-      font-size: 14px;
-      font-weight: 700;
-      color: rgb(var(--c));
-      transition: background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease);
-    }
-    a.topic:hover .open { background: rgb(var(--c)); color: #05070d; box-shadow: 0 0 22px rgb(var(--c) / .55); }
-    a.topic:hover .open .live-dot { background: #05070d; box-shadow: none; }
-    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: rgb(var(--c)); box-shadow: 0 0 10px rgb(var(--c)); animation: pulse 2s ease-in-out infinite; }
-    @keyframes pulse { 50% { opacity: .35; } }
-    .arrow { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgb(var(--c) / .18); transition: transform .25s var(--ease), background .25s var(--ease); }
-    .arrow .ic { width: 16px; height: 16px; stroke-width: 2.2; }
-    a.topic:hover .arrow { background: rgb(5 7 13 / .14); }
-    a.topic:hover .arrow { transform: translateX(-4px); }
 
     /* ---------- Footer ---------- */
     .summary {
@@ -347,6 +318,63 @@
     .summary span { font-size: 14.5px; color: var(--ink-soft); }
     .footer { margin-top: 26px; text-align: center; color: var(--muted); font-size: 13.5px; }
 
+    /* ---------- Section hints ---------- */
+    .block-hint { margin: -6px 0 18px; color: var(--ink-soft); font-size: 15px; line-height: 1.9; }
+
+    /* ---------- Kind badge ---------- */
+    .kind { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px; border-radius: 6px; font-size: 12.5px; font-weight: 700; line-height: 1.8; }
+    .kind-ready { color: #05070d; background: rgb(var(--c)); }
+    .kind-res { color: var(--ink-soft); background: rgb(255 255 255 / .07); }
+
+    /* ---------- Action buttons (clearly clickable) ---------- */
+    .btn-stack { display: grid; gap: 9px; margin-top: auto; padding-top: 10px; }
+    .topic > .btn { margin-top: auto; }
+    .ready > .btn { margin-top: auto; }
+    .btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 46px;
+      padding: 7px 14px 7px 8px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+      cursor: pointer;
+      user-select: none;
+      transition: transform .18s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+    }
+    .btn .btn-ic { width: 20px; height: 20px; }
+    .btn .btn-txt { flex: 1; text-align: start; }
+    .btn .btn-go { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; transition: transform .25s var(--ease), background .2s var(--ease); }
+    .btn .btn-go .ic { width: 17px; height: 17px; stroke-width: 2.4; }
+    /* filled = ready-made presentation */
+    .btn-ready {
+      color: #05070d;
+      background: rgb(var(--c));
+      border: 1px solid rgb(var(--c));
+      box-shadow: 0 4px 0 rgb(var(--c) / .42), 0 0 22px rgb(var(--c) / .32);
+    }
+    .btn-ready .btn-go { background: rgb(5 7 13 / .16); }
+    /* tinted + border = resources page */
+    .btn-res {
+      color: rgb(var(--c));
+      background: rgb(var(--c) / .15);
+      border: 1.5px solid rgb(var(--c) / .8);
+      box-shadow: 0 3px 0 rgb(var(--c) / .32);
+    }
+    .btn-res .btn-go { background: rgb(var(--c) / .2); }
+    a.topic:hover .btn, a.ready:hover .btn, a.btn:hover { transform: translateY(-2px); }
+    a.topic:hover .btn-ready, a.ready:hover .btn-ready, a.btn-ready:hover { box-shadow: 0 6px 0 rgb(var(--c) / .42), 0 0 34px rgb(var(--c) / .6); }
+    a.topic:hover .btn-res, a.ready:hover .btn-res, a.btn-res:hover { background: rgb(var(--c)); color: #05070d; box-shadow: 0 5px 0 rgb(var(--c) / .42), 0 0 28px rgb(var(--c) / .5); }
+    a.topic:hover .btn-res .btn-go, a.btn-res:hover .btn-go { background: rgb(5 7 13 / .16); }
+    a.topic:hover .btn-go, a.ready:hover .btn-go, a.btn:hover .btn-go { transform: translateX(-4px); }
+    a.topic:active .btn, a.ready:active .btn, a.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(var(--c) / .4); }
+    a.topic:focus-visible, a.ready:focus-visible { outline: 3px solid rgb(var(--c)); outline-offset: 4px; }
+    a.btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
     ::selection { background: rgb(var(--mag) / .45); color: #fff; }
     .summary strong { display: inline-flex; align-items: center; gap: 10px; }
     .summary strong .ic { width: 24px; height: 24px; color: rgb(var(--amber)); filter: drop-shadow(0 0 6px rgb(var(--amber) / .7)); }
@@ -363,7 +391,9 @@
     @media (max-width: 900px) {
       .hero { grid-template-columns: minmax(0, 1fr); }
       .term { max-width: 520px; }
-      .ready-grid { grid-template-columns: minmax(0, 1fr); }
+      .ready-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .ready-grid > .ready, .ready-grid > .ready:nth-child(n+4) { grid-column: span 1; }
+      .ready-grid > .ready:last-child { grid-column: 1 / -1; }
     }
     @media (max-width: 900px) {
       .grid, .grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
@@ -372,7 +402,9 @@
       .grid, .grid.n2 { grid-template-columns: minmax(0, 1fr); }
       body { font-size: 15.5px; }
       .page { width: min(100% - 24px, 1140px); padding-top: 18px; }
-      .ready { padding: 14px; gap: 12px; }
+      .ready-grid { grid-template-columns: minmax(0, 1fr); }
+      .ready-grid > .ready:last-child { grid-column: auto; }
+      .ready { padding: 16px; }
       .ico-lg { width: 46px; height: 46px; }
       .stat { padding: 6px 13px; }
       .stat b { font-size: 21px; }
@@ -383,17 +415,14 @@
       .term-line { opacity: 1; }
     }
   
-    .topic-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; padding-top: 8px; }
-    .topic-actions a { display: inline-flex; align-items: center; justify-content: center; min-width: 76px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgb(var(--c) / .52); background: rgb(var(--c) / .09); color: rgb(var(--c)); font-size: 13px; font-weight: 700; transition: .22s var(--ease); }
-    .topic-actions a:hover { background: rgb(var(--c)); color: #05070d; box-shadow: 0 0 18px rgb(var(--c) / .32); transform: translateY(-2px); }
-    .topic-actions a:focus-visible { outline: 3px solid rgb(var(--c)); outline-offset: 3px; }
-    a.topic:focus-visible { outline: 3px solid rgb(var(--c)); outline-offset: 4px; }
 </style>
 </head>
 <body>
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
 <symbol id="i-arrow" viewbox="0 0 24 24"><path d="M19 12H5.5M11 6l-6 6 6 6"></path></symbol>
 <symbol id="i-calendar" viewbox="0 0 24 24"><rect height="15.5" rx="3" width="17" x="3.5" y="5"></rect><path d="M8 3v4M16 3v4M3.5 10h17M8.5 14.5l2.2 2.2 4.3-4.4"></path></symbol>
+<symbol id="i-slides" viewbox="0 0 24 24"><rect height="12" rx="2.4" width="18" x="3" y="4"></rect><path d="M8 20h8M12 16v4M10.5 8v5l4-2.5-4-2.5Z"></path></symbol>
+<symbol id="i-ext" viewbox="0 0 24 24"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"></path></symbol>
 </svg>
 <main class="page">
 <header class="hero">
@@ -408,7 +437,7 @@
 <li class="stat" style="--c: var(--mag)"><b>۱۱</b><span>موضوع</span></li>
 <li class="stat" style="--c: var(--lime)"><b>۱۲</b><span>جلسه</span></li>
 </ul>
-<nav aria-label="پرش به بخش‌ها" class="pills"><a class="pill" href="#p1" style="--c:34 229 255"><span class="pill-dot"></span>بخش اول</a><a class="pill" href="#p2" style="--c:255 61 240"><span class="pill-dot"></span>بخش دوم</a><a class="pill" href="#p3" style="--c:182 255 59"><span class="pill-dot"></span>بخش سوم</a><a class="pill" href="#p4" style="--c:255 176 32"><span class="pill-dot"></span>بخش چهارم</a><a class="pill" href="#p5" style="--c:155 107 255"><span class="pill-dot"></span>بخش پنجم</a></nav>
+<nav aria-label="پرش به بخش‌ها" class="pills"><span class="pills-label">پرش سریع به:</span><a class="pill" href="#p1" style="--c:34 229 255"><span class="pill-dot"></span>بخش اول</a><a class="pill" href="#p2" style="--c:255 61 240"><span class="pill-dot"></span>بخش دوم</a><a class="pill" href="#p3" style="--c:182 255 59"><span class="pill-dot"></span>بخش سوم</a><a class="pill" href="#p4" style="--c:255 176 32"><span class="pill-dot"></span>بخش چهارم</a><a class="pill" href="#p5" style="--c:155 107 255"><span class="pill-dot"></span>بخش پنجم</a></nav>
 </div>
 <div aria-hidden="true" class="term">
 <div class="term-bar"><i></i><i></i><i></i></div>
@@ -420,22 +449,37 @@
 <h2 id="ready-title">ارائه‌های آماده</h2>
 <span aria-hidden="true" class="rule"></span>
 </div>
+<p class="block-hint">این مباحث محتوای کامل و مستقل دارند؛ روی کارت یا دکمهٔ «مشاهده ارائه» بزنید تا مستقیم باز شوند.</p>
 <div class="ready-grid">
-<a aria-label="باز کردن ارائه مهارت کار با کیبورد" class="ready" href="./type/index.html" style="--c:34 229 255">
-<span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="12" rx="2.4" width="19" x="2.5" y="6"></rect><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"></path></svg></span>
-<span class="ready-body">
+<a aria-label="مشاهده ارائه مهارت کار با کیبورد" class="ready" href="./type/index.html" style="--c:34 229 255">
+<div class="ready-top"><span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="2.4" width="19" x="2.5" y="6"></rect><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"></path></svg></span><span class="ready-meta"><span class="kind kind-ready">ارائه آماده</span><span class="ready-count">۱۰ بخش</span></span></div>
 <span class="ready-title">مهارت کار با کیبورد</span>
 <span class="ready-desc">افزایش دقت و سرعت تایپ با یادگیری جایگاه انگشت‌ها، تمرین هدفمند و ساختن حافظهٔ حرکتی.</span>
-</span>
-<span aria-hidden="true" class="go"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+<span class="btn btn-ready"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">مشاهده ارائه</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
 </a>
-<a aria-label="باز کردن ارائه ارگونومی کار با رایانه" class="ready" href="./ergonomics/index.html" style="--c:182 255 59">
-<span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><circle cx="12" cy="4.8" r="2"></circle><path d="M12 7.5V13h5M9 13.5h8.5M14.5 13l.5 4.5M10 20h9M12.5 17.5V20"></path></svg></span>
-<span class="ready-body">
+<a aria-label="مشاهده ارائه آشنایی با سینتکس Markdown" class="ready" href="./markdown/index.html" style="--c:255 61 240">
+<div class="ready-top"><span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="13" rx="2.4" width="19" x="2.5" y="5.5"></rect><path d="M6 15V9l3 3.5L12 9v6M16.5 9v6m0 0-2-2m2 2 2-2"></path></svg></span><span class="ready-meta"><span class="kind kind-ready">ارائه آماده</span><span class="ready-count">۱۹ اسلاید</span></span></div>
+<span class="ready-title">آشنایی با سینتکس Markdown</span>
+<span class="ready-desc">از تیترها و لیست‌ها تا کد، جدول و لینک؛ همراه با تمرین کلاسی و ابزارهای پیشنهادی.</span>
+<span class="btn btn-ready"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">مشاهده ارائه</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</a>
+<a aria-label="مشاهده ارائه نگارش README حرفه‌ای" class="ready" href="./readme/index.html" style="--c:255 176 32">
+<div class="ready-top"><span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M7 3.5h7.5L19 8v12.5H7Z"></path><path d="M14.5 3.5V8H19M9.5 12h6M9.5 15.5h6"></path></svg></span><span class="ready-meta"><span class="kind kind-ready">ارائه آماده</span><span class="ready-count">۱۶ اسلاید</span></span></div>
+<span class="ready-title">نگارش README حرفه‌ای</span>
+<span class="ready-desc">ساختار استاندارد README، نشان‌های وضعیت، راهنمای نصب و استفاده و اشتباهات رایج دانشجویی.</span>
+<span class="btn btn-ready"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">مشاهده ارائه</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</a>
+<a aria-label="مشاهده ارائه ساخت اسلاید با Marp" class="ready" href="./marp/index.html" style="--c:155 107 255">
+<div class="ready-top"><span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="12" rx="2.4" width="18" x="3" y="4"></rect><path d="M8 20h8M12 16v4M10.5 8v5l4-2.5-4-2.5Z"></path></svg></span><span class="ready-meta"><span class="kind kind-ready">ارائه آماده</span><span class="ready-count">۱۶ اسلاید</span></span></div>
+<span class="ready-title">ساخت اسلاید با Marp</span>
+<span class="ready-desc">ساخت ارائه از روی یک فایل Markdown ساده؛ تنظیم ظاهر اسلایدها، تصاویر، چیدمان و خروجی گرفتن.</span>
+<span class="btn btn-ready"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">مشاهده ارائه</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+</a>
+<a aria-label="مشاهده ارائه ارگونومی کار با رایانه" class="ready" href="./ergonomics/index.html" style="--c:182 255 59">
+<div class="ready-top"><span class="ico ico-lg"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><circle cx="12" cy="4.8" r="2"></circle><path d="M12 7.5V13h5M9 13.5h8.5M14.5 13l.5 4.5M10 20h9M12.5 17.5V20"></path></svg></span><span class="ready-meta"><span class="kind kind-ready">ارائه آماده</span><span class="ready-count">۸ بخش + منابع</span></span></div>
 <span class="ready-title">ارگونومی کار با رایانه</span>
 <span class="ready-desc">شناخت اصول وضعیت صحیح بدن، تنظیم میز و صندلی، جای‌گذاری تجهیزات و کاهش فشار هنگام کار.</span>
-</span>
-<span aria-hidden="true" class="go"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span>
+<span class="btn btn-ready"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">مشاهده ارائه</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
 </a>
 </div>
 </section>
@@ -453,7 +497,7 @@
 <div class="grid n3">
 <a aria-label="باز کردن ارائه مهارت کار با کیبورد" class="topic" href="./type/index.html" style="--c:34 229 255">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="12" rx="2.4" width="19" x="2.5" y="6"></rect><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="12" rx="2.4" width="19" x="2.5" y="6"></rect><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M18 14h.01M6 14h6M15 14h.01"></path></svg></span><span class="kind kind-ready">ارائه آماده</span>
 <span class="num">۱</span>
 </div>
 <h3>مهارت کار با کیبورد</h3>
@@ -461,11 +505,11 @@
 <ul><li>اصول نشستن و قرارگیری دست‌ها بر روی کیبورد</li><li>معرفی سایت‌ها و ابزارهای تمرینی</li><li>سنجش و ارتقای سرعت و دقت تایپ</li></ul>
 <div class="chips" dir="ltr"><span class="chip">TypingClub</span><span class="chip">keybr</span><span class="chip">typing.com</span><span class="chip">monkeytype</span></div>
 
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ارائه آماده؛ ورود<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
+<span class="btn btn-ready"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">مشاهده ارائه</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span>
 </a>
 <article class="topic" style="--c:34 229 255">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="13" rx="2.4" width="19" x="2.5" y="5.5"></rect><path d="M6 15V9l3 3.5L12 9v6M16.5 9v6m0 0-2-2m2 2 2-2"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="13" rx="2.4" width="19" x="2.5" y="5.5"></rect><path d="M6 15V9l3 3.5L12 9v6M16.5 9v6m0 0-2-2m2 2 2-2"></path></svg></span><span class="kind kind-ready">ارائه آماده</span>
 <span class="num">۲</span>
 </div>
 <h3>مستندسازی با Markdown و ساخت اسلاید با Marp</h3>
@@ -473,10 +517,10 @@
 <ul><li>آشنایی با سینتکس Markdown</li><li>نگارش فایل‌های README حرفه‌ای برای پروژه‌ها</li><li>ساخت اسلایدهای ارائه سریع، مدرن و مبتنی بر کد با Marp در VS Code</li></ul>
 <div class="chips" dir="ltr"><span class="chip">Markdown</span><span class="chip">README</span><span class="chip">Marp</span></div>
 
-<div aria-label="ورود به منابع مرتبط" class="topic-actions"><a href="./markdown/index.html">Markdown</a><a href="./readme/index.html">README</a><a href="./marp/index.html">Marp</a></div></article>
+<div aria-label="ورود به ارائه‌های این مبحث" class="btn-stack" style="--c:34 229 255"><a class="btn btn-ready" href="./markdown/index.html" style="--c:var(--cyan)"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">ارائهٔ Markdown</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a><a class="btn btn-ready" href="./readme/index.html" style="--c:var(--cyan)"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">ارائهٔ README</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a><a class="btn btn-ready" href="./marp/index.html" style="--c:var(--cyan)"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-slides"></use></svg><span class="btn-txt">ارائهٔ Marp</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></a></div></article>
 <a aria-label="ورود به منابع LaTeX" class="topic" href="./latex/index.html" style="--c:34 229 255">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M18.5 5H6.2l6 7-6 7h12.3"></path><path d="M18.5 5v2.5M18.5 19v-2.5"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M18.5 5H6.2l6 7-6 7h12.3"></path><path d="M18.5 5v2.5M18.5 19v-2.5"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۳</span>
 </div>
 <h3>حروف‌چینی و نگارش علمی با LaTeX</h3>
@@ -484,7 +528,7 @@
 <ul><li>آشنایی مقدماتی با LaTeX و ساختار اسناد علمی</li><li>دستورهای اولیه، حروف‌چینی متن و فرمول‌نویسی ریاضی</li><li>درج تصویر، ایجاد جدول و مدیریت مراجع</li></ul>
 <div class="chips" dir="ltr"><span class="chip">LaTeX</span></div>
 
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع LaTeX<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 </div>
 </section>
 <section aria-labelledby="p2-t" class="part" id="p2" style="--c:255 61 240">
@@ -496,17 +540,17 @@
 <div class="grid n2">
 <a aria-label="ورود به منابع و راهنماها" class="topic" href="./cloud-services/index.html" style="--c:255 61 240">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.6-8.4 5.6 5.6 0 0 1 10.8 1.2A3.6 3.6 0 0 1 17 18.5H7Z"></path><path d="M12 12v4m0-4-1.6 1.6M12 12l1.6 1.6"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M7 18.5a4.2 4.2 0 0 1-.6-8.4 5.6 5.6 0 0 1 10.8 1.2A3.6 3.6 0 0 1 17 18.5H7Z"></path><path d="M12 12v4m0-4-1.6 1.6M12 12l1.6 1.6"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۴</span>
 </div>
 <h3>سرویس‌های ابری و تبادل دانش</h3>
 <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
 <ul><li>آشنایی با سرویس‌های کاربردی و ابری</li><li>سرویس‌های پرسش و پاسخ و تبادل دانش</li><li>اصول طرح سوال صحیح و جستجوی مؤثر در فروم‌های فنی</li></ul>
 <div class="chips" dir="ltr"><span class="chip">Google Drive</span><span class="chip">Dropbox</span><span class="chip">Google Colab</span><span class="chip">Stack Overflow</span><span class="chip">Stack Exchange</span></div>
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع و راهنماها<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 <a aria-label="ورود به منابع این مبحث" class="topic" href="./prompt-engineering/index.html" style="--c:255 61 240">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"></path><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۵</span>
 </div>
 <h3>هوش مصنوعی و مهندسی پرامپت (Prompt Engineering)</h3>
@@ -514,7 +558,7 @@
 <ul><li>آشنایی با ابزارهایی مانند ChatGPT</li><li>اصول Prompt Engineering جهت Debugging، فهم کد و یادگیری تسریع‌شده</li><li>اخلاق استفاده از هوش مصنوعی در علوم کامپیوتر و کدنویسی (بسیار مهم)</li></ul>
 <div class="chips" dir="ltr"><span class="chip">ChatGPT</span><span class="chip">Prompt Engineering</span></div>
 
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع این مبحث<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 </div>
 </section>
 <section aria-labelledby="p3-t" class="part" id="p3" style="--c:182 255 59">
@@ -526,24 +570,24 @@
 <div class="grid n2">
 <a aria-label="ورود به راهنمای تنظیم محیط" class="topic" href="./dev-env/index.html" style="--c:182 255 59">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9.5 4.5h5l.7 2.2 2-.9 2.5 2.5-.9 2 2.2.7v3.6l-2.2.7.9 2-2.5 2.5-2-.9-.7 2.2h-5l-.7-2.2-2 .9-2.5-2.5.9-2-2.2-.7V10l2.2-.7-.9-2 2.5-2.5 2 .9.7-2.2Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9.5 4.5h5l.7 2.2 2-.9 2.5 2.5-.9 2 2.2.7v3.6l-2.2.7.9 2-2.5 2.5-2-.9-.7 2.2h-5l-.7-2.2-2 .9-2.5-2.5.9-2-2.2-.7V10l2.2-.7-.9-2 2.5-2.5 2 .9.7-2.2Z"></path><circle cx="12" cy="12" r="2.8"></circle></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۶</span>
 </div>
 <h3>تنظیم محیط توسعه</h3>
 <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
 <ul><li>پیکربندی حرفه‌ای VS Code و نصب افزونه‌های ضروری</li><li>آشنایی با محیط‌های متنی در ترمینال (صرفاً در حد معرفی)</li></ul>
 <div class="chips" dir="ltr"><span class="chip">VS Code</span><span class="chip">C/C++</span><span class="chip">Marp</span><span class="chip">Git</span><span class="chip">Vim</span><span class="chip">Nano</span></div>
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به راهنمای تنظیم محیط<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 <a aria-label="ورود به منابع GCC و Makefile" class="topic" href="./build-tools/index.html" style="--c:182 255 59">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 6.5 9 11l-5 4.5"></path><path d="M11 18h9"></path><path d="M13 4l2 2M17 4l-6 6"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M4 6.5 9 11l-5 4.5"></path><path d="M11 18h9"></path><path d="M13 4l2 2M17 4l-6 6"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۷</span>
 </div>
 <h3>کامپایل دستی و ساخت پروژه</h3>
 <div class="meta"><span class="sess">۰٫۵ جلسه</span></div>
 <ul><li>کامپایل برنامه‌ها با gcc و سوئیچ‌های مهم</li><li>آشنایی اولیه با Makefile برای مدیریت پروژه‌های چند فایلی</li></ul>
 <div class="chips" dir="ltr"><span class="chip">gcc</span><span class="chip">-o</span><span class="chip">-g</span><span class="chip">-Wall</span><span class="chip">Makefile</span></div>
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع GCC و Makefile<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 </div>
 </section>
 <section aria-labelledby="p4-t" class="part" id="p4" style="--c:255 176 32">
@@ -555,17 +599,17 @@
 <div class="grid n2">
 <a aria-label="ورود به منابع GDB" class="topic" href="./debugging/gdb.html" style="--c:255 176 32">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 7.5a3 3 0 0 1 6 0V8H9v-.5Z"></path><rect height="10" rx="4.5" width="9" x="7.5" y="8"></rect><path d="M12 8v10M3.5 10.5l4 1.5M20.5 10.5l-4 1.5M3.5 17l4-1.5M20.5 17l-4-1.5M9 4.5 7.5 3M15 4.5 16.5 3"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M9 7.5a3 3 0 0 1 6 0V8H9v-.5Z"></path><rect height="10" rx="4.5" width="9" x="7.5" y="8"></rect><path d="M12 8v10M3.5 10.5l4 1.5M20.5 10.5l-4 1.5M3.5 17l4-1.5M20.5 17l-4-1.5M9 4.5 7.5 3M15 4.5 16.5 3"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۸</span>
 </div>
 <h3>خطایابی با GDB</h3>
 <div class="meta"><span class="sess">۱ جلسه</span></div>
 <ul><li>نحوه کار با اشکال‌زدای GDB</li><li>گذاشتن Breakpoint، پیمایش خط‌به‌خط و ردیابی ارزش متغیرها</li></ul>
 <div class="chips" dir="ltr"><span class="chip">GDB</span><span class="chip">Breakpoint</span></div>
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع GDB<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 <a aria-label="ورود به منابع Valgrind" class="topic" href="./debugging/valgrind.html" style="--c:255 176 32">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="14" rx="2.4" width="14" x="5" y="5"></rect><rect height="6" rx="1" width="6" x="9" y="9"></rect><path d="M9 2.5v2.5M12 2.5v2.5M15 2.5v2.5M9 19v2.5M12 19v2.5M15 19v2.5M2.5 9H5M2.5 12H5M2.5 15H5M19 9h2.5M19 12h2.5M19 15h2.5"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="14" rx="2.4" width="14" x="5" y="5"></rect><rect height="6" rx="1" width="6" x="9" y="9"></rect><path d="M9 2.5v2.5M12 2.5v2.5M15 2.5v2.5M9 19v2.5M12 19v2.5M15 19v2.5M2.5 9H5M2.5 12H5M2.5 15H5M19 9h2.5M19 12h2.5M19 15h2.5"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۹</span>
 </div>
 <h3>تحلیل حافظه با Valgrind</h3>
@@ -573,7 +617,7 @@
 <ul><li>شناسایی Memory Leak و دسترسی‌های غیرمجاز در حافظه</li></ul>
 <div class="chips" dir="ltr"><span class="chip">Valgrind</span><span class="chip">Memory Leak</span></div>
 
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به منابع Valgrind<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 </div>
 </section>
 <section aria-labelledby="p5-t" class="part" id="p5" style="--c:155 107 255">
@@ -585,30 +629,29 @@
 <div class="grid n2">
 <a aria-label="ورود به مفاهیم پایه لینوکس" class="topic" href="./linux/basics.html" style="--c:155 107 255">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="4" rx="1.2" width="6" x="9" y="3"></rect><rect height="4" rx="1.2" width="6" x="3" y="16"></rect><rect height="4" rx="1.2" width="6" x="15" y="16"></rect><path d="M12 7v4.5M6 16v-4.5h12V16"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="4" rx="1.2" width="6" x="9" y="3"></rect><rect height="4" rx="1.2" width="6" x="3" y="16"></rect><rect height="4" rx="1.2" width="6" x="15" y="16"></rect><path d="M12 7v4.5M6 16v-4.5h12V16"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۱۰</span>
 </div>
 <h3>مفاهیم پایه لینوکس</h3>
 <div class="meta"><span class="sess">۱ جلسه</span></div>
 <ul><li>آشنایی با سیستم‌عامل لینوکس، درخت فایل‌سیستم و مفهوم Shell</li></ul>
 <div class="chips" dir="ltr"><span class="chip">Linux</span><span class="chip">Shell</span></div>
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به مفاهیم پایه لینوکس<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 <a aria-label="ورود به دستورات لینوکس" class="topic" href="./linux/commands.html" style="--c:155 107 255">
 <div class="topic-top">
-<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="15" rx="2.4" width="19" x="2.5" y="4.5"></rect><path d="m7 10 3 2.5L7 15M12.5 15.5H17"></path></svg></span>
+<span class="ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="15" rx="2.4" width="19" x="2.5" y="4.5"></rect><path d="m7 10 3 2.5L7 15M12.5 15.5H17"></path></svg></span><span class="kind kind-res">منابع و لینک</span>
 <span class="num">۱۱</span>
 </div>
 <h3>دستورات مهم و کاربردی لینوکس</h3>
 <div class="meta"><span class="sess">۱ جلسه</span></div>
 <ul><li>پیمایش و مدیریت فایل‌ها</li><li>سطوح دسترسی و مدیریت کاربران</li><li>پروسه‌ها و راهنمای سیستم</li><li>پردازش و جستجوی متن</li><li>فشرده‌سازی و استخراج فایل‌ها</li></ul>
 <div class="chips" dir="ltr"><span class="chip">cd</span><span class="chip">ls</span><span class="chip">cp</span><span class="chip">mkdir</span><span class="chip">chmod</span><span class="chip">su</span><span class="chip">passwd</span><span class="chip">kill</span><span class="chip">Help</span><span class="chip">grep</span><span class="chip">tar</span><span class="chip">zip</span></div>
-<span class="open"><span aria-hidden="true" class="live-dot"></span>ورود به دستورات لینوکس<span aria-hidden="true" class="arrow"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
+<span class="btn btn-res"><svg aria-hidden="true" class="ic btn-ic" viewBox="0 0 24 24"><use href="#i-ext"></use></svg><span class="btn-txt">مشاهده منابع</span><span aria-hidden="true" class="btn-go"><svg aria-hidden="true" class="ic" viewBox="0 0 24 24"><use href="#i-arrow"></use></svg></span></span></a>
 </div>
 </section>
 </section>
 <aside aria-label="جمع‌بندی جلسات" class="summary">
 <strong><svg aria-hidden="true" class="ic" viewbox="0 0 24 24"><use href="#i-calendar"></use></svg>۱۰ جلسه درسی + ۱ جلسه امتحان + ۱ جلسه بافر = ۱۲ جلسه</strong>
-<span>۱ امتحان خارج از جلسات اصلی کلاس</span>
 </aside>
 <footer class="footer">مطالب آموزشی کارگاه کامپیوتر ۱</footer>
 </main>
